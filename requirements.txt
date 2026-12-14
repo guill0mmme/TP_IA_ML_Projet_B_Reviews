@@ -1,0 +1,45 @@
+# =============================================================================
+# Module IA — Machine Learning : dépendances (Python 3.11 recommandé)
+# Versions TESTÉES dans l'environnement de référence (conteneur python:3.11-slim,
+# décembre 2026) : tous les notebooks et les tests de l'application de référence
+# s'exécutent avec ces versions.
+# Installation : python -m pip install -r requirements.txt
+# =============================================================================
+
+# Données et calcul
+numpy==2.4.6
+pandas==3.1.2
+scipy==1.17.1
+pyarrow==26.0.1          # lecture Parquet (projet B)
+openpyxl==3.1.5          # lecture Excel (projet C, reconstruction depuis le fichier brut)
+
+# Visualisation
+matplotlib==3.11.2
+seaborn==0.13.2
+
+# Machine Learning
+scikit-learn==1.9.1
+joblib==1.6.0
+
+# Deep Learning (CPU, aucun GPU nécessaire)
+tensorflow-cpu==2.22.0 ; sys_platform != "darwin"
+tensorflow==2.22.0 ; sys_platform == "darwin"     # macOS : paquet « tensorflow » (non testé dans l'environnement de référence)
+keras==3.16.0
+
+# Notebooks
+notebook==7.6.6
+jupyterlab==4.6.7
+ipykernel==7.4.0
+nbconvert==7.18.0
+nbformat==5.11.1
+
+# API et WebApp
+fastapi==0.167.0
+uvicorn[standard]==0.56.0
+pydantic==2.14.4
+streamlit==1.68.0
+requests==2.34.2
+
+# Tests
+pytest==9.2.0
+httpx==0.29.0
