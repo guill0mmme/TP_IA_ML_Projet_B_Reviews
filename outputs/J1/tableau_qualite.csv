@@ -1,0 +1,9 @@
+contrôle,résultat,décision,justification
+Titres manquants,2 titre(s) manquant(s),Remplacer par une chaîne vide,Le contenu reste exploitable ; supprimer la ligne ferait perdre un avis entier
+Doublons exacts,0 doublon(s),Aucune action,Un avis répété pèserait double et pourrait se retrouver à la fois en train et en test
+"Labels hors [0, 1]",0 label(s) invalide(s),Aucune action,La cible ne contient que les deux classes attendues
+Contenus vides,0 contenu(s) vide(s),Aucune action,Chaque avis a un texte à analyser
+Avis de moins de 10 mots,7 avis,Conserver,"Très peu nombreux, et un texte court reste un vrai avis (ex. « Great product »)"
+Équilibre des classes,négatifs 50.0% / positifs 50.0%,Split train/test stratifié sur label,Garde la même proportion de classes dans chaque jeu ; l'accuracy reste lisible
+Longueur moyenne par classe,77 mots (négatifs) vs 71 (positifs),Ne pas utiliser la longueur comme variable,Longueurs proches : elle ne distingue pas les classes
+Mots vides (stop words),"Contiennent des négations (not, no, never…)",Ne pas les supprimer,« not good » et « good » ont des polarités opposées
