@@ -14,7 +14,7 @@ Activité 1.5 : Guillaume
 Questions de recul : Pauline  
 
 
-**JOUR 2** : (en suivant le conseil indiqué dans l'énoncé du TP)
+**JOUR 2** : (en suivant le conseil indiqué dans l'énoncé du TP)  
 Activité 2.1 : Pauline
 
 Activité 2.2 : Pauline
