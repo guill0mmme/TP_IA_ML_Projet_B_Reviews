@@ -1,0 +1,24 @@
+1. Si on ne sauvegarde que la régression logistique, l'API doit refaire elle-même le nettoyage (nettoyer) et la vectorisation, 
+avec exactement le même vocabulaire et les mêmes paramètres. La moindre différence crée un écart entre entraînement et production, 
+et le modèle prédit faux sans aucune erreur visible. Le pipeline complet garantit que la préparation est identique : l'API lui donne du texte brut, 
+en un seul fichier versionné.
+
+2. 
+- 422 : Unprocessed content, la requête ne respecte pas le schéma Pydantic. Ex: champ manquant, champ en trop... 
+- 400 : Bad request: requête bien formée mais refusée par une règle métier codé par nos soins. 
+
+3. Car on utilise un seul composant, l'API qui détient le modèle. L'interface ne fait qu'afficher et appeler l'API. 
+
+4. 
+Data drift, quand les entrées changent : les avis se mettent à arriver en français ou en espagnol, alors que le modèle a été entraîné sur de l'anglais.
+La distribution des textes s'éloigne de celle de l'entraînement.
+
+Model drift (ou concept drift), quand la relation entre le texte et la polarité change : des mots prennent un autre sens, par exemple « sick » ou « insane » utilisés positivement, ou de l'ironie qui se répand (« génial, cassé au bout de 2 jours »). 
+Le modèle se dégrade alors même si les mots restent les mêmes.
+
+5.
+Les indicateurs à surveiller en production: 
+- techniques (temps de réponse, taux d'erreurs, disponibilité etc)
+- données : longueur des textes, langue détecté...
+- prédictions : part d'avis prédits positifs, part d'avis ambigus, distribution des proba
+- performance : accuracy, F1, AUC et comparer à celles du tests
