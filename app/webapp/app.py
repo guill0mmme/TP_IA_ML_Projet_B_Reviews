@@ -73,12 +73,12 @@ if st.button("Prédire", type="primary"):
         col1.metric("Sentiment prédit", "Positif" if resultat["sentiment"] == "positive" else "Négatif")
         col2.metric("Probabilité que l'avis soit positif", f"{resultat['positive_probability']:.1%}")
 
-    if resultat["sentiment"] == "negative":
-        st.error("Avis négatif : à transmettre en priorité au service client.")
-    else:
-        st.success("Avis positif : pas de traitement prioritaire.")
+        if resultat["sentiment"] == "negative":
+            st.error("Avis négatif : à transmettre en priorité au service client.")
+        else:
+            st.success("Avis positif : pas de traitement prioritaire.")
 
-    for avertissement in resultat["warnings"]:
-        st.warning(avertissement)
+        for avertissement in resultat["warnings"]:
+            st.warning(avertissement)
 
-    st.caption(f"Version du modèle : {resultat['model_version']}")
+        st.caption(f"Version du modèle : {resultat['model_version']}")
