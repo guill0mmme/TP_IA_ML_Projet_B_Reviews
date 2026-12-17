@@ -1,0 +1,28 @@
+{
+  "model_name": "polarite_avis_tfidf_logreg",
+  "model_version": "1.0.0",
+  "created_at_utc": "2026-12-17T11:11:13+00:00",
+  "python_version": "3.14.4",
+  "sklearn_version": "1.9.1",
+  "random_state": 42,
+  "training_data": "data/processed/projet_B/amazon_reviews_30k.csv",
+  "training_data_sha256": "c12900144f7628475e47064e9885e3fbcbe2c81545d1129ebf4e0c646b2208a6",
+  "features": [
+    "text"
+  ],
+  "preprocessing": "api.features.nettoyer + TF-IDF (1-2 grammes, min_df=3, sublinear_tf)",
+  "model": "LogisticRegression(C=8, max_iter=2000)",
+  "decision_threshold": 0.5,
+  "test_metrics": {
+    "accuracy": 0.9028,
+    "f1": 0.9023,
+    "precision": 0.9073,
+    "recall": 0.8973,
+    "roc_auc": 0.9653
+  },
+  "limits": [
+    "Prédit la polarité (positif / négatif), ne détecte pas les faux avis.",
+    "Entraîné sur des avis Amazon en anglais : non fiable sur d'autres langues.",
+    "Pas de classe neutre : les avis 3 étoiles ont été exclus de l'entraînement."
+  ]
+}
