@@ -1,0 +1,54 @@
+{
+  "model_name": "conversion_random_forest",
+  "model_version": "1.0.0",
+  "created_at_utc": "2026-12-17T10:13:01+00:00",
+  "python": "3.12.7",
+  "scikit_learn": "1.9.1",
+  "training_data": "data/processed/projet_A/online_shoppers_intention.csv",
+  "training_data_sha256": "b3055ee355f59134d851d32641183cb4a8b45def7124d2f50442a042f358e0d9",
+  "features": {
+    "numeric": [
+      "Administrative_Duration",
+      "Informational_Duration",
+      "ProductRelated_Duration",
+      "PageValues",
+      "Administrative",
+      "Informational",
+      "ProductRelated",
+      "BounceRates",
+      "ExitRates",
+      "SpecialDay"
+    ],
+    "categorical": [
+      "Month",
+      "VisitorType",
+      "OperatingSystems",
+      "Browser",
+      "Region",
+      "TrafficType",
+      "Weekend"
+    ]
+  },
+  "decision_threshold": 0.655,
+  "test_metrics": {
+    "precision": 0.6525,
+    "recall": 0.6832,
+    "f1": 0.6675,
+    "roc_auc": 0.9309
+  },
+  "random_state": 42,
+  "n_train_rows": 9864,
+  "positive_rate_train": 0.1547,
+  "months_seen_in_training": [
+    "Aug",
+    "Dec",
+    "Feb",
+    "Jul",
+    "June",
+    "Mar",
+    "May",
+    "Nov",
+    "Oct",
+    "Sep"
+  ]
+}
