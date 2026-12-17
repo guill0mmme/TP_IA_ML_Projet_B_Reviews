@@ -30,6 +30,8 @@ app = FastAPI(title="API — polarité d'un avis client (projet B)", version="1.
 model = joblib.load(MODEL_PATH) if MODEL_PATH.exists() else None
 meta = json.loads(META_PATH.read_text(encoding="utf-8")) if META_PATH.exists() else {"model_version": "absent"}
 
+SEUIL = float(meta.get("decision_threshold", 0.5))  # seuil fixé au J3 (0,67), lu dans la fiche du modèle
+
 
 @app.get("/health")
 def health() -> dict:
@@ -43,11 +45,26 @@ def health() -> dict:
 
 @app.post("/predict", response_model=PredictionOutput)
 def predict(payload: PredictionInput) -> PredictionOutput:
-    # TODO 4.2.b — Construire l'entrée du modèle, prédire, appliquer le seuil, renvoyer PredictionOutput.
-    # TODO 4.2.c — Ajouter les avertissements métier (voir le document de TP).
     if model is None:
         raise HTTPException(status_code=503, detail="Modèle non chargé : lancez d'abord python train_model.py")
-    raise HTTPException(status_code=501, detail="Endpoint à implémenter (TODO 4.2.b)")
+    
+    # TODO 4.2.b (1/2)— Construire l'entrée du modèle, prédire   # appliquer le seuil, renvoyer PredictionOutput.
+    proba = float(model.predict_proba([payload.text])[0, 1])
+
+    # TODO 4.2.c — Ajouter les avertissements métier (voir le document de TP).
+    warnings = []
+    if len(payload.text.split()) < 4:
+        warnings.append("Texte de moins de 4 mots : prédiction peu fiable.")
+    if 0.4 <= proba <= 0.6:
+        warnings.append("Avis ambigu (probabilité entre 0,4 et 0,6) : relecture humaine conseillée.")
+
+    # TODO 4.2.b (2/2)— Appliquer le seuil, renvoyer PredictionOutput.
+    return PredictionOutput(
+        sentiment="positive" if proba >= SEUIL else "négative",
+        positive_probability=round(proba, 4),
+        model_version=meta.get("model_version", "inconnue"),
+        warnings=warnings,
+    )
 
 
 # Complémentaire C4.1 — fiche du modèle
