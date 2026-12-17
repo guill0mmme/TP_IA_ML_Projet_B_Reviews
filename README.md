@@ -139,6 +139,5 @@ bibliothèques et l'empreinte SHA-256 des données sont dans `app/models/model.j
 
 ## 7. Auteurs
 
-- Prénom NOM
-- Prénom NOM
-- Prénom NOM
+- ANTOGNELLI Pauline
+- MOZIAN Guillaume
