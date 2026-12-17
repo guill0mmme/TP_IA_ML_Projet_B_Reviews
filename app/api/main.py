@@ -39,26 +39,34 @@ def health() -> dict:
     return {"status": "ok", "model_loaded": model is not None, "model_version": meta.get("model_version")}
 
 
-# TODO 4.3.a — Gestion des erreurs : 503 si le modèle est absent, 400 pour une règle métier,
+# 4.3.a — Gestion des erreurs : 503 si le modèle est absent, 400 pour une règle métier,
 #              gestionnaire global qui renvoie un 500 générique et journalise la trace côté serveur.
 
+# 503 gérée par predict si le modèle est absent
+# 400 pas de règle métier à gérer ici (exemple : texte trop court, probabilité ambiguë) — on renvoie quand même la prédiction avec un avertissement.
+
+@app.exception_handler(Exception)
+async def erreur_inattendue(request: Request, exc: Exception) -> JSONResponse:
+    """Erreur imprévue: trace complète dans les logs côté serveur, réponse générique côté client."""
+    log.exception("Erreur inattendue sur %s", request.url.path)
+    return JSONResponse(status_code=500, content={"detail": "Erreur interne du serveur"})
 
 @app.post("/predict", response_model=PredictionOutput)
 def predict(payload: PredictionInput) -> PredictionOutput:
     if model is None:
         raise HTTPException(status_code=503, detail="Modèle non chargé : lancez d'abord python train_model.py")
     
-    # TODO 4.2.b (1/2)— Construire l'entrée du modèle, prédire   # appliquer le seuil, renvoyer PredictionOutput.
+    # 4.2.b (1/2)— Construire l'entrée du modèle, prédire   # appliquer le seuil, renvoyer PredictionOutput.
     proba = float(model.predict_proba([payload.text])[0, 1])
 
-    # TODO 4.2.c — Ajouter les avertissements métier (voir le document de TP).
+    # 4.2.c — Ajouter les avertissements métier (voir le document de TP).
     warnings = []
     if len(payload.text.split()) < 4:
         warnings.append("Texte de moins de 4 mots : prédiction peu fiable.")
     if 0.4 <= proba <= 0.6:
         warnings.append("Avis ambigu (probabilité entre 0,4 et 0,6) : relecture humaine conseillée.")
 
-    # TODO 4.2.b (2/2)— Appliquer le seuil, renvoyer PredictionOutput.
+    # 4.2.b (2/2)— Appliquer le seuil, renvoyer PredictionOutput.
     return PredictionOutput(
         sentiment="positive" if proba >= SEUIL else "negative",
         positive_probability=round(proba, 4),
