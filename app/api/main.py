@@ -60,7 +60,7 @@ def predict(payload: PredictionInput) -> PredictionOutput:
 
     # TODO 4.2.b (2/2)— Appliquer le seuil, renvoyer PredictionOutput.
     return PredictionOutput(
-        sentiment="positive" if proba >= SEUIL else "négative",
+        sentiment="positive" if proba >= SEUIL else "negative",
         positive_probability=round(proba, 4),
         model_version=meta.get("model_version", "inconnue"),
         warnings=warnings,

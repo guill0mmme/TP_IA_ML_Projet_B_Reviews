@@ -12,7 +12,7 @@
   ],
   "preprocessing": "api.features.nettoyer + TF-IDF (1-2 grammes, min_df=3, sublinear_tf)",
   "model": "LogisticRegression(C=8, max_iter=2000)",
-  "decision_threshold": 0.5,
+  "decision_threshold": 0.67,
   "test_metrics": {
     "accuracy": 0.9028,
     "f1": 0.9023,

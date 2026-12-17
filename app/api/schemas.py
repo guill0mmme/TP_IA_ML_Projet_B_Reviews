@@ -18,7 +18,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 class PredictionInput(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
-        json_schema_extra={"example": [{"text": "Great product, works exactly as described. Fast delivery."}]},
+        json_schema_extra={"example": {"text": "Great product, works exactly as described. Fast delivery."}},
     )
     text: str  = Field(min_length=3, max_length=5000)
 
