@@ -27,4 +27,36 @@ Activité 2.5 : Guillaume
 
 Questions de recul : Pauline
 
-Étape C2.1 : Guillaume
+Étape C2.1 : Guillaume  
+
+
+**JOUR 3** :  
+Activité 3.1 : Pauline
+
+Activité 3.2 : Guillaume
+
+Activité 3.3 : Guillaume
+
+Activité 3.4 : Pauline
+
+Activité 3.5 : Guillaume
+
+Activité 3.6 : Pauline & Guillaume
+
+Questions de recul : Guillaume  
+
+
+**JOUR 4** :  
+Activité 4.1 : Pauline
+
+Activité 4.2 : Guillaume
+
+Activité 4.3 : Pauline
+
+Activité 4.5 : Gullaume
+
+Activité 4.5 : Pauline
+
+Activité 3.6 : Pauline & Guillaume
+
+Questions de recul : Pauline
